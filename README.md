@@ -29,3 +29,11 @@ Our infrastructure design provides:
 * `scripts/` — Automation scripts for SMB share provisioning, daily backups, and restore verification.
 * `runbooks/` — Step-by-step operational and disaster recovery procedures.
 * `evidence/` — Verification outputs and screenshots (Milestone 1: mutual Windows ↔ Linux ICMP ping).
+
+## Automation Scripts & Shell Rationale (Bash vs. PowerShell)
+
+| Script | Shell | Purpose | Why Assigned to This Shell |
+| :--- | :--- | :--- | :--- |
+| `scripts/onboard.ps1` | **PowerShell** | One-command idempotent employee onboarding initiated from `win-1c-srv` (`.\scripts\onboard.ps1 -Username <user> -Role <role>`). | Windows is the primary identity and SMB file-share host for 1C; PowerShell provides native object-based cmdlets (`Get-LocalUser`, `New-LocalGroup`, `Get-Acl` / `Set-Acl`) for NTFS permission management while triggering Linux onboarding via SSH. |
+| `scripts/onboard.sh` | **Bash** | One-command idempotent employee onboarding initiated from `lnx-backup-srv` (`./scripts/onboard.sh <user> <role>`). | Uses native POSIX `getent`, `useradd`, `usermod`, and `chmod` on Linux, then invokes Windows OpenSSH remotely so Linux-side admins can onboard staff across both nodes in one step. |
+| `scripts/inventory.sh` | **Bash** | Cross-node hardware & OS audit exporting CPU, RAM, disk, and OS of every machine into `evidence/inventory.csv`. | Linux text-processing tools (`awk`, `nproc`, `lsblk`, `/proc/meminfo`) combined with SSH remote querying of Windows CIM (`Get-CimInstance`) produce clean, cron-friendly CSV reports without external dependencies. |
