@@ -1,3 +1,3 @@
 timestamp,hostname,ip_address,os,cpu_model,cpu_cores,ram_gb,disk_total_gb
-"2026-12-27T11:03:09Z","koldyn","192.168.56.20","Pop!_OS 24.04 LTS","12th Gen Intel(R) Core(TM) i5-12450H",12,15.34,492.28
-
+"2026-12-27T16:39:39Z","koldyn","192.168.56.20","Pop!_OS 24.04 LTS","12th Gen Intel(R) Core(TM) i5-12450H",12,15.34,492.28
+"2026-12-27T16:39:39Z","DESKTOP-7LG5IR3","192.168.56.10","Microsoft Windows 11 Enterprise LTSC Evaluation (10.0.26100)","12th Gen Intel(R) Core(TM) i5-12450H",2,1.98,80.99
