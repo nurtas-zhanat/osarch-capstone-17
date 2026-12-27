@@ -104,4 +104,4 @@ echo '[Linux] Ensured folder: /srv/shanyrak/users/$Username'
 $BashRemoteCmdNormalized = $BashRemoteCmd -replace "`r`n", "`n"
 ssh -o BatchMode=yes -o ConnectTimeout=10 $LinuxTarget $BashRemoteCmdNormalized
 
-Write-Host "=== Onboarding complete for '$Username' on BOTH nodes ==="
+Write-Host "=== Onboarding complete for '$Username' on BOTH nodes ==="# Verified on Windows node
