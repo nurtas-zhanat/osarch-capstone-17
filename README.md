@@ -10,8 +10,8 @@
 | Team Member | Role | Responsibilities |
 | :--- | :--- | :--- |
 | **Serikbaeva Aisulu** | Windows & 1C Host Lead | Windows node deployment, SMB shared accounting folder setup, 1C database directory hosting, role-based access permissions, and Windows Firewall rules. |
-| **Ibraeva Nursaya** | Linux Storage & Backup Lead | Linux node deployment, secondary backup disk partitioning/mounting, automated daily backup script, and automated restore-test verification script. |
-| **Zhanat Nurtas** | Network, Security & Docs Lead | Private LAN subnetting, zero-cloud network isolation, cross-node connectivity testing (`evidence/`), architecture diagrams, decision records, and operational runbooks. |
+| **Zhanat Nurtas** | Linux Storage & Backup Lead | Linux node deployment, secondary backup disk partitioning/mounting, automated daily backup script, and automated restore-test verification script. |
+| **Ibraeva Nursaya** | Network, Security & Docs Lead | Private LAN subnetting, zero-cloud network isolation, cross-node connectivity testing (`evidence/`), architecture diagrams, decision records, and operational runbooks. |
 
 ## Problem Statement & Scope
 Shanyrak Accounting currently operates on personal laptops while the mission-critical 1C database resides on a single accountant's desktop with ad-hoc manual backups. 
@@ -29,3 +29,11 @@ Our infrastructure design provides:
 * `scripts/` — Automation scripts for SMB share provisioning, daily backups, and restore verification.
 * `runbooks/` — Step-by-step operational and disaster recovery procedures.
 * `evidence/` — Verification outputs and screenshots (Milestone 1: mutual Windows ↔ Linux ICMP ping).
+
+## Automation Scripts & Shell Rationale (Bash vs. PowerShell)
+
+| Script | Shell | Purpose | Why Assigned to This Shell |
+| :--- | :--- | :--- | :--- |
+| `scripts/onboard.ps1` | **PowerShell** | One-command idempotent employee onboarding initiated from `win-1c-srv` (`.\scripts\onboard.ps1 -Username <user> -Role <role>`). | Windows is the primary identity and SMB file-share host for 1C; PowerShell provides native object-based cmdlets (`Get-LocalUser`, `New-LocalGroup`, `Get-Acl` / `Set-Acl`) for NTFS permission management while triggering Linux onboarding via SSH. |
+| `scripts/onboard.sh` | **Bash** | One-command idempotent employee onboarding initiated from `lnx-backup-srv` (`./scripts/onboard.sh <user> <role>`). | Uses native POSIX `getent`, `useradd`, `usermod`, and `chmod` on Linux, then invokes Windows OpenSSH remotely so Linux-side admins can onboard staff across both nodes in one step. |
+| `scripts/inventory.sh` | **Bash** | Cross-node hardware & OS audit exporting CPU, RAM, disk, and OS of every machine into `evidence/inventory.csv`. | Linux text-processing tools (`awk`, `nproc`, `lsblk`, `/proc/meminfo`) combined with SSH remote querying of Windows CIM (`Get-CimInstance`) produce clean, cron-friendly CSV reports without external dependencies. |
