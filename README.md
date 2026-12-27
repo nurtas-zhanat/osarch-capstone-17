@@ -10,8 +10,8 @@
 | Team Member | Role | Responsibilities |
 | :--- | :--- | :--- |
 | **Serikbaeva Aisulu** | Windows & 1C Host Lead | Windows node deployment, SMB shared accounting folder setup, 1C database directory hosting, role-based access permissions, and Windows Firewall rules. |
-| **Ibraeva Nursaya** | Linux Storage & Backup Lead | Linux node deployment, secondary backup disk partitioning/mounting, automated daily backup script, and automated restore-test verification script. |
-| **Zhanat Nurtas** | Network, Security & Docs Lead | Private LAN subnetting, zero-cloud network isolation, cross-node connectivity testing (`evidence/`), architecture diagrams, decision records, and operational runbooks. |
+| **Ibraeva Nursaya** |  Network, Security & Docs Lead | Private LAN subnetting, zero-cloud network isolation, cross-node connectivity testing (`evidence/`), architecture diagrams, decision records, and operational runbooks. |
+| **Zhanat Nurtas** | Linux Storage & Backup Lead | Linux node deployment, secondary backup disk partitioning/mounting, automated daily backup script, and automated restore-test verification script. |
 
 ## Problem Statement & Scope
 Shanyrak Accounting currently operates on personal laptops while the mission-critical 1C database resides on a single accountant's desktop with ad-hoc manual backups. 
